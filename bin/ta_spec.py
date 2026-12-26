@@ -1,0 +1,26 @@
+"""API description of this add-on, read by ta_core."""
+ADDON = "TA-ringcentral_for_splunk"
+ROOT = "ta_ringcentral_for_splunk"
+STREAMS = {'ringcentral_audit': {'sourcetype': 'ringcentral:audit',
+                       'spec': {'method': 'POST',
+                                'send': 'json',
+                                'url': '{url}/restapi/v1.0/account/~/audit-trail/search',
+                                'headers': {'Authorization': 'Bearer {token}'},
+                                'records': 'records',
+                                'time': 'eventTime',
+                                'id': 'id',
+                                'start': ('eventTimeFrom', 'iso_ms'),
+                                'end': ('eventTimeTo', 'iso_ms'),
+                                'params': {'includeAdmins': True,
+                                           'includeHidden': True,
+                                           'searchParameters': []},
+                                'page': {'type': 'page',
+                                         'param': 'page',
+                                         'size_param': 'perPage',
+                                         'size': 200},
+                                'token': {'url': '{url}/restapi/oauth/token',
+                                          'basic': ('client_id', 'client_secret'),
+                                          'data': {'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                                                   'assertion': '{api_token}'},
+                                          'field': 'access_token',
+                                          'ttl': 3000}}}}
