@@ -412,7 +412,7 @@
     "meta": {
         "name": "TA-ringcentral_for_splunk",
         "restRoot": "TA_ringcentral_for_splunk",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "displayName": "RingCentral Audit Trail Add-on for Splunk",
         "schemaVersion": "0.0.10",
         "supportedThemes": [
